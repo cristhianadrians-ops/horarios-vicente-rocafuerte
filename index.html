@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horarios · Unidad Educativa Vicente Rocafuerte</title>
+<style>
+:root{--navy:#172554;--blue:#5b4bdb;--teal:#06a6a6;--bg:#f4f1ff;--ink:#202044;--muted:#667085;--pink:#ff5c9a;--yellow:#ffbf3f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 5%,#fff1f7 0,transparent 28%),radial-gradient(circle at 90% 15%,#e5faff 0,transparent 30%),var(--bg);color:var(--ink);font-family:'Trebuchet MS','Arial Rounded MT Bold',Arial,sans-serif}
+header{background:linear-gradient(120deg,#35217d 0%,#5b4bdb 48%,#08a6a6 100%);color:white;padding:38px 18px 32px;text-align:center;position:relative;overflow:hidden}header:before,header:after{content:'✦';position:absolute;color:#ffffff35;font-size:100px}header:before{left:7%;top:-24px}header:after{right:8%;bottom:-40px}
+header h1{margin:0 0 8px;font-size:clamp(27px,4vw,38px);font-weight:900;letter-spacing:.2px;text-shadow:0 3px 0 #24165a55}header p{margin:0;color:#f1efff;font-size:16px}header .school{display:inline-block;margin-bottom:12px;padding:7px 15px;border:1px solid #ffffff70;border-radius:999px;background:#ffffff20;font-weight:800;letter-spacing:.5px}
+main{max-width:1100px;margin:24px auto;padding:0 16px 50px}
+.panel{background:#ffffffed;border:1px solid #e4ddff;border-radius:20px;padding:20px;box-shadow:0 12px 30px #35217d12;margin-bottom:20px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.3px;color:var(--teal);text-transform:uppercase}
+h2{font-size:20px;margin:7px 0 14px}
+.tabs,.types{display:flex;gap:10px;flex-wrap:wrap}
+button,select{font:inherit}
+.tab,.typebtn,.action{border:0;border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:700}
+.tab{background:#f0edff;color:#44358f;border:1px solid #ddd5ff}.tab.active{background:linear-gradient(120deg,#5b4bdb,#8b5cf6);color:white;box-shadow:0 5px 14px #5b4bdb40}
+.typebtn{background:#e7fbfb;color:#087e8b;border:1px solid #bceeed}.typebtn.active{background:linear-gradient(120deg,#08a6a6,#16b8a5);color:white;box-shadow:0 5px 14px #08a6a640}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+#search{border:1px solid #d5deea;border-radius:10px;padding:11px 13px;min-width:min(100%,260px);background:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.item{background:linear-gradient(145deg,#fff,#faf8ff);border:1px solid #e2dcff;border-radius:16px;padding:18px;text-align:left;cursor:pointer;transition:.18s;box-shadow:0 5px 14px #35217d0b}
+.item:hover{border-color:#8b7cf6;transform:translateY(-3px);box-shadow:0 10px 22px #5b4bdb20}
+.item strong{display:block;font-size:17px;margin-bottom:7px;color:#35217d}.item span{font-size:13px;color:var(--muted)}
+#detail{display:none;margin-top:20px}
+.detail-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.action{background:var(--blue);color:white}.action.secondary{background:#eaf0f8;color:#24415f}
+.schedule-card{background:linear-gradient(150deg,#fff 0%,#fbfaff 100%);border:1px solid #e0d9ff;border-radius:18px;padding:22px;overflow:hidden;box-shadow:0 12px 28px #35217d12}
+.brandline{height:8px;background:linear-gradient(90deg,#ff5c9a,#ffbf3f,#08a6a6,#5b4bdb);border-radius:10px;margin-bottom:18px}
+.schedule-card h2{margin:0 0 4px;font-size:27px;color:#35217d;font-weight:900}
+.schedule-card .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{border:1px solid #dce4ee;padding:11px 8px;text-align:center;overflow-wrap:anywhere;font-size:13px}
+th{background:linear-gradient(120deg,#e9e4ff,#dffafa);color:#35217d;font-weight:900}
+td:first-child,th:first-child{width:112px;font-weight:700;background:#f5f7fa}
+td:not(:first-child):not(:empty){font-weight:700;border-radius:5px}
+.empty{color:#c2cad4}
+.note{color:var(--muted);font-size:12px;margin-top:12px}
+footer{text-align:center;color:#778397;font-size:12px;margin-top:22px}
+@media(max-width:600px){.panel{padding:14px}th,td{padding:8px 4px;font-size:11px}td:first-child,th:first-child{width:86px}.schedule-card{padding:12px}}
+@media print{header,.panel,.toolbar,.detail-head,footer{display:none!important}#detail{display:block!important}.schedule-card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="school">UNIDAD EDUCATIVA VICENTE ROCAFUERTE</div><h1>¡Nuestros horarios!</h1><p>Dos propuestas para organizar y compartir · Explora por curso o por docente</p></header>
+<main>
+<section class="panel">
+ <div class="eyebrow">Comparación de propuestas</div><h2>Selecciona una opción de horario</h2>
+ <div class="tabs" id="optionTabs"></div>
+</section>
+<section class="panel">
+ <div class="eyebrow">Consulta individual</div><h2 id="sectionTitle">Horarios</h2>
+ <div class="types"><button class="typebtn active" data-type="courses">Por curso</button><button class="typebtn" data-type="teachers">Por docente</button></div>
+ <div class="toolbar"><span id="count"></span><input id="search" type="search" placeholder="Buscar curso o docente..."></div>
+ <div class="grid" id="items"></div>
+ <div id="detail">
+  <div class="detail-head"><button class="action secondary" id="back">← Volver a la lista</button><button class="action" id="download">Descargar imagen PNG</button></div>
+  <div id="capture" class="schedule-card"></div>
+  <p class="note">La imagen se descarga lista para compartir por WhatsApp u otros medios.</p>
+ </div>
+</section>
+<footer>Presentación de horarios · Selecciona una de las dos propuestas para consultar sus detalles.</footer>
+</main>
+<script>
+const DATA = {"op1": {"courses": [{"name": "Octavo", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Ingles  Lcdo Luis", "Lengua Lcdo Luis", "Matematicas 8vo lcdo Cristhian"]}, {"time": "8:00- 8:30 H", "slots": ["Ingles  Lcdo Luis", "Lengua Lcdo Luis", "Ciencias  lcda Mayte"]}, {"time": "8:30- 9:00 H", "slots": ["", "", "Ciencias  lcda Mayte"]}, {"time": "9:00 - 9:30 H", "slots": ["", "", "Estudios Lcda Diana"]}, {"time": "9:30 - 10:00 H", "slots": ["", "", "Estudios Lcda Diana"]}]}, {"name": "Noveno", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Lengua lcda Mayte", "ECA 8vo lcdo Cristhian", "Matematicas  Lcdo William"]}, {"time": "8:00- 8:30 H", "slots": ["Lengua lcda Mayte", "Estudios  Lcdo William", "Matematicas  Lcdo William"]}, {"time": "8:30- 9:00 H", "slots": ["Ingles  Lcdo Luis", "Ciencias  lcda Mayte", ""]}, {"time": "9:00 - 9:30 H", "slots": ["Ingles  Lcdo Luis", "", ""]}]}, {"name": "Decimo", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Matematicas  Lcdo William", "Estudios  Lcdo William", "Ingles  Lcdo Luis"]}, {"time": "8:00- 8:30 H", "slots": ["Matematicas  Lcdo William", "ECA 8vo lcdo Cristhian", "Ingles  Lcdo Luis"]}, {"time": "8:30- 9:00 H", "slots": ["Ciencias  lcda Mayte", "", "lengua lcda Pilar"]}, {"time": "9:00 - 9:30 H", "slots": ["Ciencias  lcda Mayte", "", "lengua lcda Pilar"]}]}, {"name": "1ero Bachillerato", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Emprendimiento Lcda Diana", "Filosofia lcda Mayte", "lengua lcda Pilar"]}, {"time": "8:00- 8:30 H", "slots": ["ciudadania Lcda Diana", "Lcdo. Darling", "lengua lcda Pilar"]}, {"time": "8:30- 9:00 H", "slots": ["Matematicas  Lcdo William", "historia Lcda Diana", "ECA lcdo Adrian"]}, {"time": "9:00 - 9:30 H", "slots": ["Matematicas  Lcdo William", "Ingles  Lcdo Luis", ""]}, {"time": "9:30-10:00 H", "slots": ["", "Ingles  Lcdo Luis", ""]}]}, {"name": "2do Bachillerato", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["lengua lcda Pilar", "Lcdo. Darling", "Emprendimiento Lcda Diana"]}, {"time": "8:00- 8:30 H", "slots": ["lengua lcda Pilar", "Filosofia lcda Mayte", "Matematicas  lcdo Cristhian"]}, {"time": "8:30- 9:00 H", "slots": ["ciudadania Lcda Diana", "Ingles  Lcdo Luis", "Ingles  Lcdo Luis"]}, {"time": "9:00 - 9:30 H", "slots": ["historia Lcda Diana", "", ""]}]}, {"name": "3ero Bachillerato", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["", "", "Lcdo. Darling"]}, {"time": "8:00- 8:30 H", "slots": ["", "", "historia Lcda Diana"]}, {"time": "8:30- 9:00 H", "slots": ["", "", "Emprendimiento Lcda Diana"]}, {"time": "9:00 - 9:30 H", "slots": ["", "", "Ingles lcdo Luis"]}, {"time": "9:30 - 10:00 H", "slots": ["", "", "lengua lcda Pilar"]}, {"time": "10:00 - 10:30 H", "slots": ["", "", "lengua lcda Pilar"]}]}], "teachers": [{"name": "PILAR", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Lengua 2DO BACH", "", "Lengua 1ERO  BACH"]}, {"time": "8:00- 8:30 H", "slots": ["Lengua 2DO BACH", "", "Lengua 1ERO  BACH"]}, {"time": "8:30- 9:00 H", "slots": ["", "", "Lengua 10MO"]}, {"time": "9:00 - 9:30 H", "slots": ["", "", "Lengua 10MO"]}, {"time": "9:30 - 10:00 H", "slots": ["", "", "Lengua 3ERO BACH"]}, {"time": "10:00 - 10:30 H", "slots": ["", "", "Lengua 3ERO BACH"]}]}, {"name": "Maythe", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["lengua noveno", "filosofía 1ero", ""]}, {"time": "8:00- 8:30 H", "slots": ["lengua noveno", "filosofía 2do", "ccnn 8vo"]}, {"time": "8:30- 9:00 H", "slots": ["ccnn 10mo", "ccnn noveno", "ccnn 8vo"]}, {"time": "9:00 - 9:30 H", "slots": ["ccnn 10mo", "", ""]}, {"time": "9:30 - 10:00 H", "slots": ["", "", ""]}, {"time": "10:00 - 10:30 H", "slots": ["", "", ""]}]}, {"name": "LUIS", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["ingles 8vo", "ESTUDIOS 8vo", "ingles decimo"]}, {"time": "8:00- 8:30 H", "slots": ["ingles 8vo", "ESTUDIOS 8vo", "ingles decimo"]}, {"time": "8:30- 9:00 H", "slots": ["ingles 9no", "ingles 2DO BACH", "ingles 2DO BACH"]}, {"time": "9:00 - 9:30 H", "slots": ["ingles 9no", "ingles 1ERO BACH", "ingles 3ERO BACH"]}, {"time": "9:30 - 10:00 H", "slots": ["", "ingles 1ERO BACH", ""]}, {"time": "10:00 - 10:30 H", "slots": ["", "", ""]}]}, {"name": "DARLING", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["", "2do BACH", "3ERO  BACH"]}, {"time": "8:00- 8:30 H", "slots": ["", "1ERO  BACH", ""]}, {"time": "8:30- 9:00 H", "slots": ["", "", ""]}]}, {"name": "DIANA", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Empre. 1ERO BACH", "", "Empre. 2DO BACH"]}, {"time": "8:00- 8:30 H", "slots": ["CIUDA. 1ERO BACH", "", "Historia 3RO  BACH"]}, {"time": "8:30- 9:00 H", "slots": ["CIUDA. 2DO BACH", "Historia 1ERO  BACH", "Empre. 3ERO BACH"]}, {"time": "9:00 - 9:30 H", "slots": ["Historia 2do  BACH", "", "ESTUDIOS 8VO"]}, {"time": "9:30 - 10:00 H", "slots": ["", "", "ESTUDIOS 8VO"]}]}, {"name": "William", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Matema. 10mo", "Estudios 10mo", "Matematicas 9no"]}, {"time": "8:00- 8:30 H", "slots": ["Matema. 10mo", "Estudios 9no", "Matematicas 9no"]}, {"time": "8:30- 9:00 H", "slots": ["Matematicas 1ero", "", ""]}, {"time": "9:00 - 9:30 H", "slots": ["Matematicas 1ero", "", ""]}, {"time": "9:30 - 10:00 H", "slots": ["", "", ""]}]}, {"name": "Adrian", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "8:00 h- 9:00 h", "slots": ["", "9no", "8vo"]}, {"time": "9:00 h- 10:00 h", "slots": ["", "10mo", "2do bach"]}, {"time": "10:00 h-11:00 h", "slots": ["", "", "1ero BACH"]}]}]}, "op2": {"courses": [{"name": "Octavo", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Ingles  Lcdo Luis", "Lengua Lcdo Luis", "Matematicas 8vo lcdo Cristhian"]}, {"time": "8:00- 8:30 H", "slots": ["Ingles  Lcdo Luis", "Lengua Lcdo Luis", "Ciencias  lcda Mayte"]}, {"time": "8:30- 9:00 H", "slots": ["", "", "Ciencias  lcda Mayte"]}, {"time": "9:00 - 9:30 H", "slots": ["", "", "Estudios Lcda Diana"]}, {"time": "9:30 - 10:00 H", "slots": ["", "", "Estudios Lcda Diana"]}]}, {"name": "Noveno", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Lengua lcda Mayte", "ECA 8vo lcdo Cristhian", "Matematicas  Lcdo William"]}, {"time": "8:00- 8:30 H", "slots": ["Lengua lcda Mayte", "Estudios  Lcdo William", "Matematicas  Lcdo William"]}, {"time": "8:30- 9:00 H", "slots": ["Ingles  Lcdo Luis", "Ciencias  lcda Mayte", ""]}, {"time": "9:00 - 9:30 H", "slots": ["Ingles  Lcdo Luis", "", ""]}]}, {"name": "Decimo", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Matematicas  Lcdo William", "Estudios  Lcdo William", "Ingles  Lcdo Luis"]}, {"time": "8:00- 8:30 H", "slots": ["Matematicas  Lcdo William", "ECA 8vo lcdo Cristhian", "Ingles  Lcdo Luis"]}, {"time": "8:30- 9:00 H", "slots": ["Ciencias  lcda Mayte", "", "lengua lcda Pilar"]}, {"time": "9:00 - 9:30 H", "slots": ["Ciencias  lcda Mayte", "", "lengua lcda Pilar"]}]}, {"name": "1ero Bachillerato", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Emprendimiento Lcda Diana", "Filosofia lcda Mayte", "lengua lcda Pilar"]}, {"time": "8:00- 8:30 H", "slots": ["ciudadania Lcda Diana", "Lcdo. Darling", "lengua lcda Pilar"]}, {"time": "8:30- 9:00 H", "slots": ["Matematicas  Lcdo William", "historia Lcda Diana", "ECA lcdo Adrian"]}, {"time": "9:00 - 9:30 H", "slots": ["Matematicas  Lcdo William", "Ingles  Lcdo Luis", ""]}, {"time": "9:30-10:00 H", "slots": ["", "Ingles  Lcdo Luis", ""]}]}, {"name": "2do Bachillerato", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["lengua lcda Pilar", "Lcdo. Darling", "Emprendimiento Lcda Diana"]}, {"time": "8:00- 8:30 H", "slots": ["lengua lcda Pilar", "Filosofia lcda Mayte", "Matematicas  lcdo Cristhian"]}, {"time": "8:30- 9:00 H", "slots": ["ciudadania Lcda Diana", "Ingles  Lcdo Luis", "Ingles  Lcdo Luis"]}, {"time": "9:00 - 9:30 H", "slots": ["historia Lcda Diana", "", ""]}]}, {"name": "3ero Bachillerato", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Matematicas  lcdo Cristhian", "historia Lcda Diana", ""]}, {"time": "8:00- 8:30 H", "slots": ["Lcdo. Darling", "Emprendimiento Lcda Diana", ""]}, {"time": "8:30- 9:00 H", "slots": ["lengua lcda Pilar", "", ""]}, {"time": "9:00 - 9:30 H", "slots": ["lengua lcda Pilar", "", ""]}, {"time": "9:30 - 10:00 H", "slots": ["Ingles lcdo Luis", "", ""]}, {"time": "10:00 - 10:30 H", "slots": ["Ingles lcdo Luis", "", ""]}]}], "teachers": [{"name": "PILAR", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Lengua 2DO BACH", "", "Lengua 1ERO  BACH"]}, {"time": "8:00- 8:30 H", "slots": ["Lengua 2DO BACH", "", "Lengua 1ERO  BACH"]}, {"time": "8:30- 9:00 H", "slots": ["", "", "Lengua 10MO"]}, {"time": "9:00 - 9:30 H", "slots": ["Lengua 3ERO BACH", "", "Lengua 10MO"]}, {"time": "9:30 - 10:00 H", "slots": ["Lengua 3ERO BACH", "", ""]}, {"time": "10:00 - 10:30 H", "slots": ["", "", ""]}]}, {"name": "Maythe", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["lengua noveno", "filosofía 1ero", ""]}, {"time": "8:00- 8:30 H", "slots": ["lengua noveno", "filosofía 2do", "ccnn 8vo"]}, {"time": "8:30- 9:00 H", "slots": ["ccnn 10mo", "ccnn noveno", "ccnn 8vo"]}, {"time": "9:00 - 9:30 H", "slots": ["ccnn 10mo", "", ""]}, {"time": "9:30 - 10:00 H", "slots": ["", "", ""]}, {"time": "10:00 - 10:30 H", "slots": ["", "", ""]}]}, {"name": "LUIS", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["ingles 8vo", "ESTUDIOS 8vo", "ingles decimo"]}, {"time": "8:00- 8:30 H", "slots": ["ingles 8vo", "ESTUDIOS 8vo", "ingles decimo"]}, {"time": "8:30- 9:00 H", "slots": ["ingles 9no", "ingles 2DO BACH", "ingles 2DO BACH"]}, {"time": "9:00 - 9:30 H", "slots": ["ingles 9no", "ingles 1ERO BACH", ""]}, {"time": "9:30 - 10:00 H", "slots": ["ingles 3ERO BACH", "ingles 1ERO BACH", ""]}, {"time": "10:00 - 10:30 H", "slots": ["ingles 3ERO BACH", "", ""]}]}, {"name": "DARLING", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["", "2do BACH", ""]}, {"time": "8:00- 8:30 H", "slots": ["3ERO  BACH", "1ERO  BACH", ""]}, {"time": "8:30- 9:00 H", "slots": ["", "", ""]}]}, {"name": "DIANA", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Empre. 1ERO BACH", "Historia 3RO  BACH", "Empre. 2DO BACH"]}, {"time": "8:00- 8:30 H", "slots": ["CIUDA. 1ERO BACH", "Empre. 3ERO BACH", ""]}, {"time": "8:30- 9:00 H", "slots": ["CIUDA. 2DO BACH", "Historia 1ERO  BACH", ""]}, {"time": "9:00 - 9:30 H", "slots": ["Historia 2do  BACH", "", "ESTUDIOS 8VO"]}, {"time": "9:30 - 10:00 H", "slots": ["", "", "ESTUDIOS 8VO"]}]}, {"name": "William", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "7.30- 8:00 H", "slots": ["Matema. 10mo", "Estudios 10mo", "Matematicas 9no"]}, {"time": "8:00- 8:30 H", "slots": ["Matema. 10mo", "Estudios 9no", "Matematicas 9no"]}, {"time": "8:30- 9:00 H", "slots": ["Matematicas 1ero", "", ""]}, {"time": "9:00 - 9:30 H", "slots": ["Matematicas 1ero", "", ""]}, {"time": "9:30 - 10:00 H", "slots": ["", "", ""]}]}, {"name": "Adrian", "days": ["lunes", "Martes", "Miercoles"], "rows": [{"time": "8:00 h- 9:00 h", "slots": ["2do Bachille", "9no", "8vo"]}, {"time": "9:00 h- 10:00 h", "slots": ["", "10mo", "2do bach"]}, {"time": "10:00 h-11:00 h", "slots": ["", "", "1ero BACH"]}]}]}};
+let option='op1', type='courses', selected=null;
+const optionTabs=document.getElementById('optionTabs'), items=document.getElementById('items');
+function renderOptions(){
+ optionTabs.innerHTML='';
+ ['op1','op2'].forEach((key,i)=>{const b=document.createElement('button');b.className='tab '+(option===key?'active':'');b.textContent='Opción '+(i+1);b.onclick=()=>{option=key;selected=null;hideDetail();renderOptions();renderList()};optionTabs.appendChild(b)});
+ document.getElementById('sectionTitle').textContent=option==='op1'?'Opción 1 · Horarios':'Opción 2 · Horarios';
+}
+function renderList(){
+ const list=DATA[option][type]||[], q=document.getElementById('search').value.toLocaleLowerCase('es');
+ const filtered=list.filter(x=>x.name.toLocaleLowerCase('es').includes(q));
+ document.getElementById('count').textContent=filtered.length+' horario(s) disponible(s)';
+ items.innerHTML='';
+ filtered.forEach((x)=>{const b=document.createElement('button');b.className='item';b.innerHTML='<strong>'+esc(x.name)+'</strong><span>Ver horario detallado →</span>';b.onclick=()=>showDetail(x);items.appendChild(b)});
+ items.style.display='grid';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const COLORS=[
+ {bg:'#ffe2ec',fg:'#8f2450',border:'#ffc1d7'},
+ {bg:'#dff5ff',fg:'#155b83',border:'#b9e8fb'},
+ {bg:'#e6f7df',fg:'#356b25',border:'#c9edb9'},
+ {bg:'#fff0cc',fg:'#80520a',border:'#ffe0a0'},
+ {bg:'#eee5ff',fg:'#59349a',border:'#d9c8ff'},
+ {bg:'#d9f7f1',fg:'#126b5b',border:'#b5eadf'},
+ {bg:'#ffe8d8',fg:'#8a431c',border:'#ffd0b1'},
+ {bg:'#e3e9ff',fg:'#344a9a',border:'#c7d2ff'},
+ {bg:'#fbe3ff',fg:'#803b88',border:'#efc8f4'},
+ {bg:'#e9f0d5',fg:'#53651b',border:'#d7e5a8'}
+];
+function paletteColor(key){let h=0;for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;return COLORS[h%COLORS.length]}
+function subjectKey(v){
+ return v.toLocaleLowerCase('es').replace(/\b(lcdo\.?|lcda\.?|prof\.?)\b/g,'').replace(/\s+/g,' ').trim().split(' ').slice(0,2).join(' ');
+}
+function courseKey(v){
+ const t=v.toLocaleLowerCase('es');
+ const patterns=[
+  ['3ero bach',/3(?:ero|ro)\s*(?:bach|bto)|tercero\s*bach|3ero\s*bach/i],
+  ['2do bach',/2(?:do|do\.)\s*(?:bach|bto)|segundo\s*bach|2do\s*bach/i],
+  ['1ero bach',/1(?:ero|ro)\s*(?:bach|bto)|primero\s*bach|1ero\s*bach/i],
+  ['10mo',/10(?:mo|º|°)|decimo|décimo/i],
+  ['9no',/9(?:no|º|°)|noveno/i],
+  ['8vo',/8(?:vo|º|°)|octavo/i]
+ ];
+ for(const [name,re] of patterns)if(re.test(t))return name;
+ return 'otro curso';
+}
+function showDetail(x){
+ selected=x;items.style.display='none';document.querySelector('.toolbar').style.display='none';document.querySelector('.types').style.display='none';document.getElementById('detail').style.display='block';
+ let html='<div class="brandline"></div><h2>'+esc(x.name)+'</h2><div class="sub">'+(type==='courses'?'HORARIO DE CURSO':'HORARIO DOCENTE')+' · '+(option==='op1'?'OPCIÓN 1':'OPCIÓN 2')+'</div><table><thead><tr><th>Hora</th>'+x.days.map(d=>'<th>'+esc(d)+'</th>').join('')+'</tr></thead><tbody>';
+ x.rows.forEach(r=>{html+='<tr><td>'+esc(r.time)+'</td>'+r.slots.map(v=>{
+   if(!v) return '<td class="empty">—</td>';
+   const key = type==='courses' ? subjectKey(v) : courseKey(v);
+   const color = paletteColor(key);
+   return '<td style="background:'+color.bg+';color:'+color.fg+';border-color:'+color.border+'">'+esc(v)+'</td>';
+  }).join('')+'</tr>'});
+ html+='</tbody></table><div class="note">Horario presentado según la propuesta seleccionada.</div>';
+ document.getElementById('capture').innerHTML=html;
+}
+function hideDetail(){document.getElementById('detail').style.display='none';document.querySelector('.toolbar').style.display='flex';document.querySelector('.types').style.display='flex';items.style.display='grid'}
+document.getElementById('back').onclick=()=>{selected=null;hideDetail()};
+document.getElementById('download').onclick=()=>{
+ const btn=document.getElementById('download');
+ if(!selected) return;
+ btn.disabled=true;btn.textContent='Preparando imagen...';
+ try{
+  // Dibuja el horario directamente en Canvas: no necesita bibliotecas ni Internet.
+  const source=document.getElementById('capture');
+  const table=source.querySelector('table');
+  const rows=[...table.querySelectorAll('tr')];
+  const title=selected.name;
+  const subtitle=(type==='courses'?'HORARIO DE CURSO':'HORARIO DOCENTE')+' · '+(option==='op1'?'OPCIÓN 1':'OPCIÓN 2');
+  const scale=2, pad=34, titleH=54, subH=34, topH=24, rowH=76;
+  const colCount=rows[0].children.length;
+  const width=1000, col0=150, other=(width-pad*2-col0)/(colCount-1);
+  const height=pad*2+topH+titleH+subH+rows.length*rowH+24;
+  const canvas=document.createElement('canvas');
+  canvas.width=width*scale;canvas.height=height*scale;
+  const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);
+
+  // Marco y franja decorativa institucional.
+  ctx.fillStyle='#fbfaff';roundRect(ctx,8,8,width-16,height-16,22);ctx.fill();
+  const grad=ctx.createLinearGradient(pad,0,width-pad,0);
+  ['#ff5c9a','#ffbf3f','#08a6a6','#5b4bdb'].forEach((c,i)=>{grad.addColorStop(i/3,c)});
+  ctx.fillStyle=grad;roundRect(ctx,pad,pad,width-pad*2,10,5);ctx.fill();
+
+  ctx.textAlign='left';ctx.fillStyle='#35217d';ctx.font='bold 34px Trebuchet MS, Arial, sans-serif';
+  ctx.fillText(title,pad,pad+topH+30);
+  ctx.fillStyle='#667085';ctx.font='bold 16px Trebuchet MS, Arial, sans-serif';
+  ctx.fillText(subtitle,pad,pad+topH+titleH+2);
+
+  const startY=pad+topH+titleH+subH;
+  rows.forEach((tr,ri)=>{
+   let x=pad,y=startY+ri*rowH;
+   [...tr.children].forEach((cell,ci)=>{
+    const w=ci===0?col0:other;
+    const isHead=ri===0;
+    let bg=isHead?'#e9e4ff':(ci===0?'#f5f7fa':(cell.getAttribute('style')?.match(/background:\s*([^;]+)/i)?.[1]||'#ffffff'));
+    ctx.fillStyle=bg;ctx.strokeStyle='#dce4ee';ctx.lineWidth=1;
+    ctx.fillRect(x,y,w,rowH);ctx.strokeRect(x,y,w,rowH);
+    ctx.fillStyle=isHead?'#35217d':(ci===0?'#344054':(cell.getAttribute('style')?.match(/color:\s*([^;]+)/i)?.[1]||'#202044'));
+    ctx.font=(isHead||ci===0?'bold ':'bold ')+'17px Trebuchet MS, Arial, sans-serif';
+    drawWrapped(ctx,(cell.textContent||'').trim(),x+8,y+rowH/2,w-16,22,3);
+    x+=w;
+   });
+  });
+  // Pie institucional.
+  ctx.textAlign='center';ctx.fillStyle='#778397';ctx.font='bold 13px Trebuchet MS, Arial, sans-serif';
+  ctx.fillText('UNIDAD EDUCATIVA VICENTE ROCAFUERTE',width/2,height-pad+2);
+
+  const filename=('Horario_'+selected.name+'_'+(option==='op1'?'opcion1':'opcion2')).replace(/[^a-z0-9_-]/gi,'_')+'.png';
+  canvas.toBlob(blob=>{
+   if(!blob){alert('El teléfono no pudo crear la imagen. Intenta nuevamente.');btn.disabled=false;btn.textContent='Descargar imagen PNG';return;}
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download=filename;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),30000);
+   btn.disabled=false;btn.textContent='Descargar imagen PNG';
+  },'image/png');
+ }catch(e){
+  console.error(e);alert('No se pudo generar la imagen. Intenta nuevamente.');
+  btn.disabled=false;btn.textContent='Descargar imagen PNG';
+ }
+};
+function roundRect(ctx,x,y,w,h,r){
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function drawWrapped(ctx,text,x,centerY,maxWidth,lineHeight,maxLines){
+ const words=text.split(/\s+/),lines=[];let line='';
+ words.forEach(word=>{const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;});
+ if(line)lines.push(line);
+ const shown=lines.slice(0,maxLines),startY=centerY-((shown.length-1)*lineHeight)/2;
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ shown.forEach((ln,i)=>ctx.fillText(ln,x+maxWidth/2,startY+i*lineHeight,maxWidth));
+}
+document.querySelectorAll('.typebtn').forEach(b=>b.onclick=()=>{type=b.dataset.type;selected=null;hideDetail();document.querySelectorAll('.typebtn').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('search').value='';renderList()});
+document.getElementById('search').addEventListener('input',renderList);
+renderOptions();renderList();
+</script>
+</body></html>
